@@ -41,9 +41,10 @@ fn main() {
 
     let mut a: f64 = two[0];
     let mut b: f64 = two[1];
-    let mut c: f64;
-
+    let mut c: f64 = 0.0;
+    let mut count = 0;
     for x in 1..36 {
+        count += 1;
         c = (a + b) / 2.0;
         println!("iterations No {x} = {c}");
         if fx(c) > 0.0 {
@@ -60,4 +61,5 @@ fn main() {
             }
         }
     }
+    println!("Root found at c = {:.6} after {} iterations (f(c) = {:.6e})", c, count, fx(c));
 }
